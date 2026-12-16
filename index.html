@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Für Purva ✦</title>
+    <!-- Link preview text (WhatsApp, iMessage). Kept vague on purpose: no spoilers. -->
+    <meta name="description" content="Öffne das hier mit Ton an." />
+    <meta property="og:title" content="Für Purva ✦" />
+    <meta property="og:description" content="Öffne das hier mit Ton an." />
+    <meta property="og:type" content="website" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#05060f" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060f'/%3E%3Cpath d='M32 8l5 19 19 5-19 5-5 19-5-19-19-5 19-5z' fill='%23ffd9a3'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <main id="ui">
+      <!-- language switch: German by default -->
+      <button id="lang" class="lang" type="button"></button>
+
+      <!-- 0 · the gate -->
+      <section id="gate" class="gate">
+        <p class="eyebrow" data-gate="eyebrow"></p>
+        <h1 class="gate-name" data-gate="name"></h1>
+        <button id="open" class="orb" type="button"><span data-gate="button"></span></button>
+        <div id="lock" class="lock" hidden>
+          <p class="lock-title" data-gate="lockedTitle"></p>
+          <p class="lock-text" data-gate="lockedText"></p>
+          <p id="countdown" class="countdown"></p>
+        </div>
+        <p class="gate-hint" data-gate="hint"></p>
+      </section>
+
+      <!-- captions -->
+      <p id="caption" class="caption caption-centre" aria-live="polite"></p>
+      <p id="top" class="caption caption-top" aria-live="polite"></p>
+
+      <!-- 1 · lighting the stars -->
+      <div id="ring" class="ring" hidden><span id="ring-hint"></span></div>
+      <div id="floaters"></div>
+      <p id="counter" class="counter" hidden></p>
+
+      <!-- 2 · the reveal -->
+      <p id="tagline" class="tagline" hidden></p>
+
+      <!-- 4 · the cake -->
+      <div id="cake-layer" class="cake-layer" hidden></div>
+      <div id="choice" class="choice" hidden>
+        <p id="choice-title" class="choice-title"></p>
+        <button id="choice-mic" class="pill pill-solid" type="button"></button>
+        <button id="choice-fingers" class="pill" type="button"></button>
+        <p id="choice-note" class="fine"></p>
+      </div>
+      <p id="hint" class="fine hint" hidden></p>
+
+      <button id="cta" class="pill cta" type="button" hidden></button>
+
+      <!-- 5 · the letter -->
+      <button id="envelope" class="envelope" type="button" hidden>
+        <span class="env-back"></span>
+        <span class="env-paper"></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal">♥</span>
+        <span id="env-hint" class="env-hint"></span>
+      </button>
+
+      <!-- 3 · a star's note -->
+      <div id="card" class="card-wrap" hidden>
+        <article class="card" role="dialog" aria-modal="true">
+          <button id="card-x" class="card-x" type="button">×</button>
+          <figure id="card-photo" class="card-photo" hidden>
+            <img id="card-img" alt="" />
+          </figure>
+          <p id="card-kind" class="card-kind"></p>
+          <p id="card-text" class="card-text"></p>
+          <p id="card-by" class="card-by" hidden></p>
+          <footer class="card-foot">
+            <span id="card-num" class="card-num"></span>
+            <button id="card-next" class="pill pill-small" type="button"></button>
+          </footer>
+        </article>
+      </div>
+
+      <div id="letter" class="letter-wrap" hidden>
+        <article class="sheet">
+          <p id="letter-greeting" class="letter-greeting"></p>
+          <div id="letter-body" class="letter-body"></div>
+          <p id="letter-signoff" class="letter-signoff"></p>
+          <p id="letter-signature" class="letter-signature"></p>
+          <button id="letter-close" class="letter-close" type="button"></button>
+        </article>
+      </div>
+
+      <!-- 6 · the ending -->
+      <section id="final" class="final" hidden>
+        <h2 id="final-title" class="final-title"></h2>
+        <p id="final-note" class="final-note"></p>
+        <div class="final-actions">
+          <button id="final-keep" class="pill pill-solid" type="button"></button>
+          <button id="final-again" class="pill" type="button"></button>
+        </div>
+      </section>
+
+    </main>
+
+    <noscript>
+      <p style="color: #f6ecdd; font: 20px Georgia, serif; padding: 2rem; text-align: center">
+Diese kleine Überraschung braucht JavaScript. · This little surprise needs JavaScript.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

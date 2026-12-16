@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# original photos: the site only uses the copies in public/photos
+Images/
